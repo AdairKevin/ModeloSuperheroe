@@ -40,7 +40,9 @@
   },
   "familia": {
     "titulo": "Base de operaciones",
-    "texto": "Mis papás, Daniela Ruiz y Marco Torres, te esperan."
+    "texto": "Mis papás, Daniela Ruiz y Marco Torres, te esperan.",
+    "padrinosTitulo": "Mis compañeros de misión (padrinos)",
+    "padrinos": "Sofía Torres y Andrés Ruiz"
   },
   "cuentaRegresiva": {
     "titulo": "La misión empieza en",
@@ -65,10 +67,26 @@
   "itinerario": {
     "titulo": "Plan de la misión",
     "vinetas": [
-      { "hora": "4:00", "texto": "Llegan los héroes", "sonido": "¡ZAS!" },
-      { "hora": "4:30", "texto": "Entrenamiento en los brincolines", "sonido": "¡BOING!" },
-      { "hora": "5:30", "texto": "Comida de superhéroes", "sonido": "¡ÑAM!" },
-      { "hora": "6:30", "texto": "Pastel y piñata", "sonido": "¡POW!" }
+      {
+        "hora": "4:00",
+        "texto": "Llegan los héroes",
+        "sonido": "¡ZAS!"
+      },
+      {
+        "hora": "4:30",
+        "texto": "Entrenamiento en los brincolines",
+        "sonido": "¡BOING!"
+      },
+      {
+        "hora": "5:30",
+        "texto": "Comida de superhéroes",
+        "sonido": "¡ÑAM!"
+      },
+      {
+        "hora": "6:30",
+        "texto": "Pastel y piñata",
+        "sonido": "¡POW!"
+      }
     ]
   },
   "vestimenta": {
@@ -82,11 +100,30 @@
   "galeria": {
     "titulo": "Archivo secreto",
     "fotos": [
-      { "foto": "./assets/img/foto1.webp", "alt": "Iker con su capa señalando hacia adelante" },
-      { "foto": "./assets/img/foto2.webp", "alt": "Un pequeño héroe con capa amarilla en el parque" },
-      { "foto": "./assets/img/foto3.webp", "alt": "Niños soplando las velas del pastel" },
-      { "foto": "./assets/img/foto4.webp", "alt": "Mesa de fiesta con gorros y platos de colores" }
+      {
+        "foto": "./assets/img/foto1.webp",
+        "alt": "Iker con su capa señalando hacia adelante"
+      },
+      {
+        "foto": "./assets/img/foto2.webp",
+        "alt": "Un pequeño héroe con capa amarilla en el parque"
+      },
+      {
+        "foto": "./assets/img/foto3.webp",
+        "alt": "Niños soplando las velas del pastel"
+      },
+      {
+        "foto": "./assets/img/foto4.webp",
+        "alt": "Mesa de fiesta con gorros y platos de colores"
+      }
     ]
+  },
+  "instagram": {
+    "titulo": "¡Captura la misión!",
+    "texto": "Sube tus fotos de la fiesta con este hashtag secreto.",
+    "hashtag": "#SuperIker5",
+    "link": "https://www.instagram.com/",
+    "boton": "Abrir Instagram"
   },
   "boletos": {
     "evento": "DEMO",
