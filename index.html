@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#5b2bc4" />
+    <title>{{pagina.titulo}}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b8f03a' stroke='%23111' stroke-width='2'/%3E%3Cpath d='M16 1v30M1 16h30M5 5l22 22M27 5L5 27' stroke='%23111' stroke-width='1.5'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./assets/css/variables.css" />
+    <link rel="stylesheet" href="./assets/css/layout.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/pie-mirai.css" />
+  </head>
+
+  <body translate="no" class="cerrado">
+    <!-- Modelo Superhéroe · "El cómic de cumpleaños": héroe ORIGINAL de telarañas, sin personajes ni trajes con marca.
+         La invitación es un cómic: portada que se jala con una telaraña, viñetas, globos de diálogo y onomatopeyas.
+         Los textos se editan en contenido.json -->
+    <template id="plantilla">
+      <svg class="sprite" aria-hidden="true">
+        <!-- Dibujos propios de Mirai -->
+        <symbol id="telarana" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M50 50L98.0 50.0M50 50L83.9 83.9M50 50L50.0 98.0M50 50L16.1 83.9M50 50L2.0 50.0M50 50L16.1 16.1M50 50L50.0 2.0M50 50L83.9 16.1M62.0 50.0Q59.1 53.8 58.5 58.5Q53.8 59.1 50.0 62.0Q46.2 59.1 41.5 58.5Q40.9 53.8 38.0 50.0Q40.9 46.2 41.5 41.5Q46.2 40.9 50.0 38.0Q53.8 40.9 58.5 41.5Q59.1 46.2 62.0 50.0M74.0 50.0Q68.2 57.5 67.0 67.0Q57.5 68.2 50.0 74.0Q42.5 68.2 33.0 67.0Q31.8 57.5 26.0 50.0Q31.8 42.5 33.0 33.0Q42.5 31.8 50.0 26.0Q57.5 31.8 67.0 33.0Q68.2 42.5 74.0 50.0M86.0 50.0Q77.3 61.3 75.5 75.5Q61.3 77.3 50.0 86.0Q38.7 77.3 24.5 75.5Q22.7 61.3 14.0 50.0Q22.7 38.7 24.5 24.5Q38.7 22.7 50.0 14.0Q61.3 22.7 75.5 24.5Q77.3 38.7 86.0 50.0M97.0 50.0Q85.6 64.7 83.2 83.2Q64.7 85.6 50.0 97.0Q35.3 85.6 16.8 83.2Q14.4 64.7 3.0 50.0Q14.4 35.3 16.8 16.8Q35.3 14.4 50.0 3.0Q64.7 14.4 83.2 16.8Q85.6 35.3 97.0 50.0" /></symbol>
+        <symbol id="esquina-red" viewBox="0 0 140 140"><path fill="none" stroke="currentColor" stroke-width="2" d="M0 0L140.0 0.0M0 0L129.3 53.6M0 0L99.0 99.0M0 0L53.6 129.3M0 0L0.0 140.0M30.0 0.0Q25.0 5.0 27.7 11.5Q21.2 14.2 21.2 21.2Q14.2 21.2 11.5 27.7Q5.0 25.0 0.0 30.0M55.0 0.0Q45.9 9.1 50.8 21.0Q38.9 26.0 38.9 38.9Q26.0 38.9 21.0 50.8Q9.1 45.9 0.0 55.0M80.0 0.0Q66.7 13.3 73.9 30.6Q56.5 37.8 56.6 56.6Q37.8 56.5 30.6 73.9Q13.3 66.7 0.0 80.0M105.0 0.0Q87.5 17.4 97.0 40.2Q74.2 49.6 74.2 74.2Q49.6 74.2 40.2 97.0Q17.4 87.5 0.0 105.0" /></symbol>
+        <!-- Tico, la arañita ayudante (personaje original) -->
+        <symbol id="tico" viewBox="0 0 80 70"><g fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"><path d="M24 36C12 30 8 20 4 12M24 42C10 42 6 48 2 56M28 48C20 54 18 62 16 68M56 36c12-6 16-16 20-24M56 42c14 0 18 6 22 14M52 48c8 6 10 14 12 20" /></g><circle cx="40" cy="40" r="20" fill="var(--morado)" stroke="#111" stroke-width="3.5" /><circle cx="33" cy="36" r="7" fill="#fff" stroke="#111" stroke-width="2.5" /><circle cx="48" cy="36" r="7" fill="#fff" stroke="#111" stroke-width="2.5" /><circle cx="34" cy="37" r="3" fill="#111" /><circle cx="47" cy="37" r="3" fill="#111" /><path d="M34 48q6 5 12 0" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" /><path d="M40 20V2" stroke="#111" stroke-width="2" /></symbol>
+        <symbol id="ico-nota" viewBox="0 0 24 24"><path d="M9 18a3 3 0 1 1-2-2.8V5l12-2v11a3 3 0 1 1-2-2.8V6.3l-8 1.3z" /></symbol>
+      </svg>
+
+      <!-- 1. APERTURA: portada del cómic; una telaraña la jala hacia arriba -->
+      <div class="portada-comic" id="apertura">
+        <svg class="hilo" viewBox="0 0 10 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V1000" /></svg>
+        <div class="comic-cabecera">
+          <span class="comic-numero">{{portadaComic.numero}}</span>
+          <span class="comic-edicion">{{portadaComic.edicion}}</span>
+        </div>
+        <svg class="red-fondo" aria-hidden="true"><use href="#telarana" /></svg>
+        <p class="comic-titulo">{{portadaComic.titulo}}</p>
+        <p class="comic-subtitulo">{{portadaComic.subtitulo}}</p>
+        <button class="boton-red" id="abrir" aria-label="{{portadaComic.botonAria}}">
+          <svg aria-hidden="true"><use href="#telarana" /></svg>
+          <span>{{portadaComic.instruccion}}</span>
+        </button>
+        <svg class="tico-colgando" aria-hidden="true"><use href="#tico" /></svg>
+      </div>
+
+      <main class="comic" id="invitationContent">
+        <!-- 2. PORTADA: viñeta grande con la foto -->
+        <header class="portada">
+          <svg class="esquina-red e1" aria-hidden="true"><use href="#esquina-red" /></svg>
+          <p class="grito">{{portada.grito}}</p>
+          <div class="vineta-foto">
+            <img src="{{portada.foto}}" alt="{{portada.fotoAlt}}" width="900" height="1000" fetchpriority="high" />
+            <span class="estallido" aria-hidden="true">{{portada.edad}}</span>
+          </div>
+          <h1><span class="h1-chico">{{portada.texto}}</span> {{portada.nombre}}</h1>
+          <p class="portada-fecha">{{portada.fecha}}</p>
+        </header>
+
+        <!-- 3. MÚSICA -->
+        {{#musica}}
+        <section class="musica" id="seccionMusica">
+          <button class="boton-musica" id="playPauseBtn" aria-label="{{musica.botonAria}}" aria-pressed="false">
+            <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+          </button>
+          <div class="musica-texto">
+            <p class="mini">{{musica.etiqueta}}</p>
+            <p class="musica-cancion">{{musica.cancion}}</p>
+            <p class="musica-artista">{{musica.artista}}</p>
+            <div class="musica-progreso" aria-hidden="true"><span id="progressBar"></span></div>
+          </div>
+          <audio id="music" loop preload="none" src="{{musica.archivo}}"></audio>
+        </section>
+        {{/musica}}
+
+        <!-- 4. GLOBO DE DIÁLOGO -->
+        {{#globo}}
+        <section class="seccion bloque">
+          <div class="globo">
+            <p>{{globo.texto}}</p>
+          </div>
+          <p class="globo-firma"><svg aria-hidden="true"><use href="#tico" /></svg>{{globo.firma}}</p>
+        </section>
+        {{/globo}}
+        {{#familia}}
+        <section class="seccion bloque">
+          <div class="recuadro">
+            <p class="recuadro-titulo">{{familia.titulo}}</p>
+            <p>{{familia.texto}}</p>
+          </div>
+        </section>
+        {{/familia}}
+
+        <!-- 5. CUENTA REGRESIVA: cuatro estallidos -->
+        {{#cuentaRegresiva}}
+        <section class="seccion cuenta bloque">
+          <h2>{{cuentaRegresiva.titulo}}</h2>
+          <div class="estallidos">
+            <div><span class="time_number" id="dias">0</span><small>{{cuentaRegresiva.dias}}</small></div>
+            <div><span class="time_number" id="horas">0</span><small>{{cuentaRegresiva.horas}}</small></div>
+            <div><span class="time_number" id="minutos">0</span><small>{{cuentaRegresiva.minutos}}</small></div>
+            <div><span class="time_number" id="segundos">0</span><small>{{cuentaRegresiva.segundos}}</small></div>
+          </div>
+        </section>
+        {{/cuentaRegresiva}}
+
+        <!-- 6. CALENDARIO: el día queda atrapado en una telaraña -->
+        {{#calendario}}
+        <section class="seccion bloque">
+          <h2>{{calendario.titulo}}</h2>
+          <div class="calendario" id="calendario"></div>
+          <div class="botones">
+            <a class="boton" id="btnGoogleCal" href="#" target="_blank" rel="noopener">{{calendario.botonGoogle}}</a>
+            <button class="boton boton-claro" id="btnIcs" type="button">{{calendario.botonIcs}}</button>
+          </div>
+        </section>
+        {{/calendario}}
+
+        <!-- 7. UBICACIÓN: cuartel secreto -->
+        {{#ubicacion}}
+        <section class="seccion bloque">
+          <div class="cuartel">
+            <svg class="esquina-red e2" aria-hidden="true"><use href="#esquina-red" /></svg>
+            <h2>{{ubicacion.titulo}}</h2>
+            <p class="cuartel-hora">{{ubicacion.hora}}</p>
+            <h3>{{ubicacion.lugar}}</h3>
+            <p>{{ubicacion.direccion}}</p>
+            <a class="boton" href="{{ubicacion.mapa}}" target="_blank" rel="noopener">{{ubicacion.boton}}</a>
+          </div>
+        </section>
+        {{/ubicacion}}
+
+        <!-- 8. ITINERARIO: tira de viñetas -->
+        {{#itinerario}}
+        <section class="seccion bloque">
+          <h2>{{itinerario.titulo}}</h2>
+          <ol class="tira">
+            {{#itinerario.vinetas}}
+            <li>
+              <span class="tira-num">{{@numero}}</span>
+              <span class="tira-sonido">{{sonido}}</span>
+              <span class="tira-hora">{{hora}}</span>
+              <span class="tira-texto">{{texto}}</span>
+            </li>
+            {{/itinerario.vinetas}}
+          </ol>
+        </section>
+        {{/itinerario}}
+
+        <!-- 9. VESTIMENTA Y REGALOS -->
+        {{#vestimenta}}
+        <section class="seccion bloque">
+          <div class="recuadro recuadro-lima">
+            <p class="recuadro-titulo">{{vestimenta.titulo}}</p>
+            <p>{{vestimenta.texto}}</p>
+          </div>
+        </section>
+        {{/vestimenta}}
+        {{#regalos}}
+        <section class="seccion bloque">
+          <div class="recuadro">
+            <p class="recuadro-titulo">{{regalos.titulo}}</p>
+            <p>{{regalos.texto}}</p>
+          </div>
+        </section>
+        {{/regalos}}
+
+        <!-- 10. GALERÍA: página de viñetas -->
+        {{#galeria}}
+        <section class="seccion bloque">
+          <h2>{{galeria.titulo}}</h2>
+          <div class="pagina-vinetas">
+            {{#galeria.fotos}}
+            <img src="{{foto}}" alt="{{alt}}" loading="lazy" />
+            {{/galeria.fotos}}
+          </div>
+        </section>
+        {{/galeria}}
+
+        <!-- PASE (boletos digitales): credencial de héroe; solo aparece cuando el link trae ?id=CODIGO -->
+        {{#boletos}}
+        <div class="pase" data-boleto="{{boletos.evento}}" hidden>
+          <div class="pase-franja"><span>{{boletos.titulo}}</span></div>
+          <div class="pase-cuerpo">
+            <svg class="pase-tico" aria-hidden="true"><use href="#tico" /></svg>
+            <div>
+              <p class="pase-reservado">{{boletos.reservado}}</p>
+              <p class="pase-nombre" data-boleto-nombre></p>
+              <p class="pase-lugares" data-boleto-lugares></p>
+            </div>
+          </div>
+        </div>
+        {{/boletos}}
+
+        <!-- 11. CONFIRMACIÓN por WhatsApp -->
+        {{#confirmacion}}
+        <section class="seccion confirmar bloque" data-confirma-whatsapp>
+          <h2>{{confirmacion.titulo}}</h2>
+          <p>{{confirmacion.texto}}</p>
+          <form class="rsvp-form">
+            <label>{{confirmacion.campoNombre}}<input name="nombre" type="text" autocomplete="name" required /></label>
+            <label>{{confirmacion.campoAsistentes}}<input name="personas" type="number" min="1" value="1" inputmode="numeric" required /></label>
+            <label>{{confirmacion.campoMensaje}}<textarea name="mensaje" rows="2"></textarea></label>
+            <button type="submit" class="boton boton-lima">{{confirmacion.boton}}</button>
+          </form>
+        </section>
+        {{/confirmacion}}
+
+        <!-- Pie de Mirai: igual en todos los modelos, no se quita -->
+        {{#footer}}
+        <footer class="pie-mirai">
+          <svg class="pie-logo" viewBox="50 0 166 180" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 62.68,106 c -1.24,-5.17 6.22,-42.65 14.58,-36.64 c 2.72,2.72 16.16,8.98 13.97,13.57 c -8.82,16.32 -8.01,35.44 2.62,50.72 c 1.11,2.06 7.01,7.63 6.76,9.66 c -3.05,5.15 -7.54,10.67 -11.53,15.17 c -1.25,0.46 -2.36,0.18 -3.31,-0.84 c -14.8,-12.99 -23.01,-32.01 -23.09,-51.64 Z M 168.07,142.99 c 0.22,-0.62 0.5,-1.2 0.86,-1.76 c 15.33,-16.17 19.27,-38.33 8.52,-58.23 c -0.24,-0.8 -0.33,-1.61 -0.25,-2.44 c 1.55,-3.02 11.67,-9.46 14.94,-11.67 c 2.06,-0.78 3.59,-0.17 4.6,1.83 c 15.96,28.01 11,63.84 -12.5,86 c -1,0.98 -2.17,1.56 -3.52,1.75 c -2.92,-1.62 -11.31,-12.47 -12.65,-15.48 Z M 94.08,163 c 0.43,-1.03 0.99,-1.98 1.67,-2.85 c 2.49,-2.27 8.31,-12.88 11.57,-12.65 c 14.79,6.3 27.66,9.44 43.68,3.98 c 3.02,-0.5 9.89,-5.65 12.53,-3.43 c 3.34,3.94 6.55,7.98 9.65,12.12 c 1.27,1.75 2.17,3.09 0.33,4.88 c -8.95,7.32 -27.46,12.29 -39.03,11.7 c -9.93,0.9 -35.18,-5.02 -40.4,-13.75 Z" /><path fill="#a5cd39" fill-rule="evenodd" d="M 96.96,62 c 1.08,-45.55 69.3,-49.34 74.6,-2.38 c 1.78,22.01 -19.68,32.99 -29.75,49.71 c -2.48,3.8 -4.95,7.57 -7.44,11.31 c -0.42,-0.02 -0.75,-0.19 -1,-0.53 c -7.88,-13.42 -17.26,-24.72 -28.05,-35.86 c -5.47,-6.42 -8.25,-13.83 -8.36,-22.25 Z" /></svg>
+          <p>{{footer.texto}} {{footer.marca}}</p>
+          <p class="pie-frase">{{footer.frase}}</p>
+          <a class="pie-whatsapp" href="{{footer.whatsapp}}" target="_blank" rel="noopener">{{footer.whatsappTexto}}</a>
+          <nav aria-label="Redes de Mirai">
+            <a href="{{footer.instagram}}" target="_blank" rel="noopener">Instagram</a>
+            <a href="{{footer.facebook}}" target="_blank" rel="noopener">Facebook</a>
+            <a href="{{footer.tiktok}}" target="_blank" rel="noopener">TikTok</a>
+          </nav>
+          <small>{{footer.anio}}</small>
+        </footer>
+        {{/footer}}
+      </main>
+
+      {{#musica}}<button class="musica-flotante" id="musicFloat" aria-label="{{musica.botonFlotanteAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-nota" /></svg></button>{{/musica}}
+
+      <script src="./assets/js/main.js"></script>
+      {{#boletos}}<script src="./assets/js/boletos.js"></script>{{/boletos}}
+    </template>
+
+    <script src="./assets/js/motor.js"></script>
+  </body>
+</html>

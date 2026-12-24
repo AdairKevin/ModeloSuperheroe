@@ -1,0 +1,729 @@
+/* =====================================================================
+   SUPERHÉROE · "El cómic de cumpleaños" (héroe original)
+   ===================================================================== */
+:root {
+  --estrella: polygon(50% 0%, 59.8% 13.3%, 75% 6.7%, 76.9% 23.1%, 93.3% 25%, 86.7% 40.2%, 100% 50%, 86.7% 59.8%, 93.3% 75%, 76.9% 76.9%, 75% 93.3%, 59.8% 86.7%, 50% 100%, 40.2% 86.7%, 25% 93.3%, 23.1% 76.9%, 6.7% 75%, 13.3% 59.8%, 0% 50%, 13.3% 40.2%, 6.7% 25%, 23.1% 23.1%, 25% 6.7%, 40.2% 13.3%);
+}
+
+/* ===== 1. APERTURA: portada del cómic ===== */
+.portada-comic {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  justify-items: center;
+  padding: 18px 18px 7vh;
+  overflow: hidden;
+  background: var(--puntos), linear-gradient(160deg, var(--morado) 0 55%, #3d1a8f 55%);
+  color: #fff;
+  border: 6px solid var(--tinta);
+  transition: transform 0.9s var(--ease-movimiento);
+}
+.comic-cabecera {
+  justify-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 3px solid var(--tinta);
+  background: var(--lima);
+  color: var(--tinta);
+  font-family: var(--font-comic);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+}
+.comic-numero {
+  padding: 0 8px;
+  background: var(--tinta);
+  color: var(--lima);
+}
+.red-fondo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 150vw;
+  height: 150vw;
+  max-width: 900px;
+  max-height: 900px;
+  translate: -50% -50%;
+  color: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.comic-titulo {
+  position: relative;
+  align-self: end;
+  font-family: var(--font-comic);
+  font-size: clamp(5rem, 28vw, 8rem);
+  line-height: 0.85;
+  text-align: center;
+  color: var(--lima);
+  -webkit-text-stroke: 3px var(--tinta);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--tinta);
+  rotate: -4deg;
+}
+.comic-subtitulo {
+  position: relative;
+  margin-top: 14px;
+  padding: 4px 12px;
+  background: var(--rosa);
+  border: 3px solid var(--tinta);
+  font-family: var(--font-comic);
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  rotate: 2deg;
+}
+.boton-red {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 10px 18px 10px 10px;
+  border: 3px solid var(--tinta);
+  background: #fff;
+  color: var(--tinta);
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 4px 4px 0 var(--tinta);
+  transition: transform 0.12s var(--ease-salida), box-shadow 0.12s var(--ease-salida);
+}
+.boton-red svg {
+  width: 40px;
+  height: 40px;
+  color: var(--morado);
+  animation: gira-red 6s linear infinite;
+}
+@keyframes gira-red {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.boton-red:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--tinta);
+}
+.tico-colgando {
+  position: absolute;
+  right: 22px;
+  top: 64px;
+  width: 64px;
+  height: 56px;
+  transform-origin: 50% -120px;
+  animation: cuelga 2.6s ease-in-out infinite;
+}
+@keyframes cuelga {
+  50% {
+    transform: rotate(8deg);
+  }
+}
+/* el hilo baja desde arriba hasta el botón */
+.hilo {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.hilo path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+.lanza .hilo path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s var(--ease-salida);
+}
+.lanza .boton-red {
+  transform: scale(0.96);
+}
+.portada-comic.fuera {
+  transform: translateY(-105%) rotate(-3deg);
+}
+
+/* ===== 2. PORTADA ===== */
+.portada {
+  position: relative;
+  padding: 26px 18px 10px;
+  text-align: center;
+  overflow: hidden;
+}
+.esquina-red {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  color: rgba(17, 17, 17, 0.25);
+  pointer-events: none;
+}
+.e1 {
+  left: 0;
+  top: 0;
+}
+.grito {
+  position: relative;
+  display: inline-block;
+  padding: 6px 14px;
+  border: 3px solid var(--tinta);
+  background: #fff;
+  font-family: var(--font-comic);
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  rotate: -3deg;
+  box-shadow: 4px 4px 0 var(--tinta);
+}
+.vineta-foto {
+  position: relative;
+  margin: 22px 4px 0;
+}
+.vineta-foto img {
+  width: 100%;
+  aspect-ratio: 9 / 10;
+  object-fit: cover;
+  border: 4px solid var(--tinta);
+  box-shadow: 8px 8px 0 var(--morado);
+  rotate: 1.5deg;
+}
+.estallido {
+  position: absolute;
+  right: -6px;
+  bottom: -26px;
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  background: var(--lima);
+  clip-path: var(--estrella);
+  font-family: var(--font-comic);
+  font-size: 4rem;
+  line-height: 1;
+  padding-top: 6px;
+  filter: drop-shadow(3px 3px 0 var(--tinta));
+}
+.portada h1 {
+  margin-top: 26px;
+  font-size: clamp(4.4rem, 22vw, 6rem);
+  color: var(--morado);
+  -webkit-text-stroke: 2px var(--tinta);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--tinta);
+}
+.h1-chico {
+  display: block;
+  font-size: 0.4em;
+  color: var(--tinta);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.portada-fecha {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  background: var(--tinta);
+  color: var(--lima);
+  font-family: var(--font-comic);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+/* ===== 3. MÚSICA ===== */
+.musica {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 18px 0;
+  padding: 12px 14px;
+  border: 3px solid var(--tinta);
+  background: var(--cielo);
+  box-shadow: 5px 5px 0 var(--tinta);
+}
+.boton-musica {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: var(--rosa);
+  clip-path: var(--estrella);
+  transition: transform 0.12s var(--ease-salida);
+}
+.boton-musica:active {
+  transform: scale(0.92);
+}
+.sonando .boton-musica {
+  animation: late 0.43s ease-in-out infinite alternate;
+}
+@keyframes late {
+  to {
+    transform: scale(1.08) rotate(8deg);
+  }
+}
+.boton-musica svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+.musica-texto {
+  flex: 1;
+  min-width: 0;
+}
+.musica-cancion {
+  font-family: var(--font-comic);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.musica-artista {
+  font-size: 0.82rem;
+}
+.musica-progreso {
+  height: 8px;
+  margin-top: 6px;
+  border: 2px solid var(--tinta);
+  background: #fff;
+}
+.musica-progreso span {
+  display: block;
+  height: 100%;
+  background: var(--lima);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ===== Secciones ===== */
+.seccion {
+  padding: 40px 18px 4px;
+}
+.seccion h2 {
+  margin-bottom: 16px;
+  font-size: 2.6rem;
+  text-align: center;
+}
+
+/* Globo de diálogo */
+.globo {
+  position: relative;
+  padding: 22px 22px;
+  border: 3px solid var(--tinta);
+  border-radius: 50% / 40%;
+  background: #fff;
+  text-align: center;
+}
+.globo p {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.globo::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  bottom: -26px;
+  width: 34px;
+  height: 30px;
+  background: #fff;
+  border-right: 3px solid var(--tinta);
+  border-bottom: 3px solid var(--tinta);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  rotate: 8deg;
+}
+.globo-firma {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 0 8%;
+  font-family: var(--font-comic);
+  font-size: 1.4rem;
+}
+.globo-firma svg {
+  width: 50px;
+  height: 44px;
+}
+.recuadro {
+  padding: 16px 18px;
+  border: 3px solid var(--tinta);
+  background: #ffe066;
+  box-shadow: 5px 5px 0 var(--tinta);
+}
+.recuadro-lima {
+  background: var(--lima);
+}
+.recuadro-titulo {
+  margin-bottom: 4px;
+  font-family: var(--font-comic);
+  font-size: 1.7rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+/* Cuenta regresiva: estallidos */
+.estallidos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.estallidos div {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  background: var(--rosa);
+  clip-path: var(--estrella);
+  color: #fff;
+  text-align: center;
+  filter: drop-shadow(2px 2px 0 var(--tinta));
+}
+.estallidos div:nth-child(2) { background: var(--morado); }
+.estallidos div:nth-child(3) { background: var(--cielo); color: var(--tinta); }
+.estallidos div:nth-child(4) { background: var(--lima); color: var(--tinta); }
+.estallidos .time_number {
+  font-family: var(--font-comic);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.estallidos small {
+  font-weight: 800;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+}
+.visible .estallidos div {
+  animation: pow 0.45s var(--ease-salida) both;
+}
+.visible .estallidos div:nth-child(2) { animation-delay: 0.07s; }
+.visible .estallidos div:nth-child(3) { animation-delay: 0.12s; }
+.visible .estallidos div:nth-child(4) { animation-delay: 0.16s; }
+@keyframes pow {
+  from {
+    transform: scale(0.5) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+/* Calendario */
+.calendario {
+  padding: 14px 10px;
+  border: 3px solid var(--tinta);
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--tinta);
+}
+.cal-mes {
+  margin-bottom: 8px;
+  font-family: var(--font-comic);
+  font-size: 1.8rem;
+  text-align: center;
+}
+.cal-dia-semana {
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: var(--morado);
+}
+.cal-evento {
+  font-weight: 800;
+}
+.cal-evento svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  color: var(--morado);
+}
+.cal-evento b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: var(--lima);
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  font-size: 0.78rem;
+}
+.visible .cal-evento svg {
+  animation: atrapa 0.6s var(--ease-salida) 0.4s both;
+}
+@keyframes atrapa {
+  from {
+    transform: scale(2) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+/* Cuartel */
+.cuartel {
+  position: relative;
+  padding: 24px 20px 22px;
+  border: 3px solid var(--tinta);
+  background: var(--puntos), var(--morado);
+  color: #fff;
+  text-align: center;
+  box-shadow: 6px 6px 0 var(--tinta);
+  overflow: hidden;
+}
+.cuartel h2 {
+  color: var(--lima);
+  -webkit-text-stroke: 1.5px var(--tinta);
+  paint-order: stroke fill;
+}
+.e2 {
+  right: -2px;
+  top: -2px;
+  rotate: 90deg;
+  color: rgba(255, 255, 255, 0.3);
+}
+.cuartel-hora {
+  font-family: var(--font-comic);
+  font-size: 2rem;
+  color: var(--lima);
+}
+.cuartel h3 {
+  font-size: 1.7rem;
+}
+.cuartel .boton {
+  margin-top: 16px;
+  background: var(--lima);
+  color: var(--tinta);
+}
+
+/* Itinerario: tira de viñetas */
+.tira {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  list-style: none;
+}
+.tira li {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: 150px;
+  padding: 12px;
+  border: 3px solid var(--tinta);
+  background: #fff;
+  overflow: hidden;
+}
+.tira li:nth-child(4n + 1) { background: var(--puntos), #ffe066; }
+.tira li:nth-child(4n + 2) { background: var(--puntos), var(--cielo); }
+.tira li:nth-child(4n + 3) { background: var(--puntos), var(--lima); }
+.tira li:nth-child(4n + 4) { background: var(--puntos), var(--rosa); }
+.tira-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 8px;
+  background: var(--tinta);
+  color: #fff;
+  font-family: var(--font-comic);
+  font-size: 1rem;
+}
+.tira-sonido {
+  position: absolute;
+  right: 8px;
+  top: 10px;
+  font-family: var(--font-comic);
+  font-size: 1.8rem;
+  color: #fff;
+  -webkit-text-stroke: 1.5px var(--tinta);
+  paint-order: stroke fill;
+  text-shadow: 2px 2px 0 var(--tinta);
+  rotate: 8deg;
+}
+.tira-hora {
+  font-family: var(--font-comic);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.tira-texto {
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+.visible .tira-sonido {
+  animation: pow 0.45s var(--ease-salida) 0.3s both;
+}
+
+/* Galería: página de viñetas */
+.pagina-vinetas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px;
+  border: 3px solid var(--tinta);
+  background: var(--tinta);
+}
+.pagina-vinetas img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.pagina-vinetas img:first-child {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+.pagina-vinetas img:last-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+.visible .pagina-vinetas img {
+  animation: revela 0.7s var(--ease-salida) both;
+}
+.visible .pagina-vinetas img:nth-child(2) { animation-delay: 0.08s; }
+.visible .pagina-vinetas img:nth-child(n + 3) { animation-delay: 0.14s; }
+@keyframes revela {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* ===== PASE: credencial de héroe ===== */
+.pase {
+  margin: 44px 18px 0;
+  border: 3px solid var(--tinta);
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+.pase-franja {
+  padding: 8px 14px;
+  border-bottom: 3px solid var(--tinta);
+  background: var(--morado);
+  color: var(--lima);
+  font-family: var(--font-comic);
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+}
+.pase-cuerpo {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 14px;
+  background: var(--puntos), #fff;
+}
+.pase-tico {
+  width: 84px;
+  height: 74px;
+  padding: 4px;
+  border: 3px solid var(--tinta);
+  background: var(--lima);
+}
+.pase-reservado {
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pase-nombre {
+  font-family: var(--font-comic);
+  font-size: 1.9rem;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.pase-lugares {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* ===== CONFIRMACIÓN ===== */
+.confirmar {
+  margin-top: 44px;
+  padding-bottom: 50px;
+  border-top: 4px solid var(--tinta);
+  background: var(--puntos), var(--morado);
+  color: #fff;
+}
+.confirmar h2 {
+  color: var(--lima);
+  -webkit-text-stroke: 1.5px var(--tinta);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--tinta);
+}
+.confirmar > p {
+  text-align: center;
+}
+.rsvp-form label {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.rsvp-form input,
+.rsvp-form textarea {
+  padding: 12px 14px;
+  border: 3px solid var(--tinta);
+  border-radius: 0;
+  background: #fff;
+  color: var(--tinta);
+  font: 600 1rem var(--font-texto);
+}
+.rsvp-form input:focus,
+.rsvp-form textarea:focus {
+  outline: 3px solid var(--lima);
+  outline-offset: 1px;
+}
+
+/* ===== Flotante y pie ===== */
+.musica-flotante {
+  border: 3px solid var(--tinta);
+  background: var(--lima);
+  color: var(--tinta);
+}
+.pie-mirai {
+  background: var(--tinta);
+  color: #fff;
+  --pie-titulo: var(--font-comic);
+  --pie-acento: var(--lima);
+}
+
+/* ===== Aparición ===== */
+.bloque {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-salida);
+}
+.bloque.visible {
+  opacity: 1;
+  transform: none;
+}
+.portada > :not(.esquina-red) {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.4s ease, transform 0.5s var(--ease-salida);
+}
+.listo .portada > :not(.esquina-red) {
+  opacity: 1;
+  transform: none;
+}
+.listo .portada > .vineta-foto { transition-delay: 0.08s; }
+.listo .portada > h1 { transition-delay: 0.18s; }
+.listo .portada > .portada-fecha { transition-delay: 0.26s; }
+
+/* ===== Movimiento reducido ===== */
+@media (prefers-reduced-motion: reduce) {
+  .portada-comic {
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+  .portada-comic.fuera {
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .boton-red svg,
+  .tico-colgando,
+  .sonando .boton-musica,
+  .visible .estallidos div,
+  .visible .cal-evento svg,
+  .visible .tira-sonido,
+  .visible .pagina-vinetas img {
+    animation: none;
+  }
+  .lanza .hilo path {
+    transition: none;
+  }
+  .bloque,
+  .portada > :not(.esquina-red) {
+    transform: none !important;
+    transition: opacity 0.4s ease;
+  }
+}
