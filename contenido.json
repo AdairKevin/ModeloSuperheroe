@@ -97,6 +97,50 @@
     "titulo": "Regalos",
     "texto": "Tu visita es el mejor regalo. Si quieres traer algo, a Iker le gustan los legos y los libros de aventuras."
   },
+  "poderes": {
+    "titulo": "Ficha de poderes",
+    "lista": [
+      {
+        "nombre": "Velocidad para el recreo",
+        "nivel": 95
+      },
+      {
+        "nombre": "Risa contagiosa",
+        "nivel": 100
+      },
+      {
+        "nombre": "Comer verduras",
+        "nivel": 12
+      },
+      {
+        "nombre": "Abrazos de oso",
+        "nivel": 98
+      }
+    ]
+  },
+  "fabrica": {
+    "titulo": "¿Cuál es tu nombre de héroe?",
+    "texto": "Nadie entra a la misión sin su identidad secreta.",
+    "boton": "¡Dime!",
+    "espera": "Toca el estallido",
+    "comienzos": [
+      "Súper",
+      "Mega",
+      "Ultra",
+      "Turbo",
+      "Doble"
+    ],
+    "finales": [
+      "Palomita",
+      "Brincolín",
+      "Cosquilla",
+      "Relámpago",
+      "Pastelito",
+      "Calcetín",
+      "Burbuja",
+      "Trueno"
+    ]
+  },
   "galeria": {
     "titulo": "Archivo secreto",
     "fotos": [

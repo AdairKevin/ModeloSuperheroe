@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./assets/css/layout.css" />
     <link rel="stylesheet" href="./assets/css/style.css" />
     <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/tematica.css" />
     <link rel="stylesheet" href="./assets/css/pie-mirai.css" />
   </head>
 
@@ -168,6 +169,16 @@
         </section>
         {{/regalos}}
 
+        <!-- FICHA DE PODERES: exclusiva de este modelo -->
+        {{#poderes}}
+        <section class="seccion t-poderes bloque">
+          <h2>{{poderes.titulo}}</h2>
+          <ul class="t-lista t-dibujo">
+            {{#poderes.lista}}<li style="--p: {{nivel}}%"><span>{{nombre}}</span><b><i data-cuenta="{{nivel}}">{{nivel}}</i>%</b><span class="t-barra" aria-hidden="true"></span></li>{{/poderes.lista}}
+          </ul>
+        </section>
+        {{/poderes}}
+
         <!-- 10. GALERÍA: página de viñetas -->
         {{#galeria}}
         <section class="seccion bloque">
@@ -179,6 +190,16 @@
           </div>
         </section>
         {{/galeria}}
+
+        <!-- FÁBRICA DE HÉROES: exclusiva de este modelo. Inventa el nombre de héroe del invitado -->
+        {{#fabrica}}
+        <section class="seccion t-fabrica bloque">
+          <h2>{{fabrica.titulo}}</h2>
+          <p>{{fabrica.texto}}</p>
+          <button class="t-tocar t-estallido" id="tEstallido" type="button"><span>{{fabrica.boton}}</span></button>
+          <p class="t-voz" id="tHeroe" aria-live="polite">{{fabrica.espera}}</p>
+        </section>
+        {{/fabrica}}
 
         <!-- INSTAGRAM: el hashtag de la fiesta -->
         {{#instagram}}
@@ -239,6 +260,7 @@
       {{#musica}}<button class="musica-flotante" id="musicFloat" aria-label="{{musica.botonFlotanteAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-nota" /></svg></button>{{/musica}}
 
       <script src="./assets/js/main.js"></script>
+      <script src="./assets/js/tematica.js"></script>
       {{#boletos}}<script src="./assets/js/boletos.js"></script>{{/boletos}}
     </template>
 
