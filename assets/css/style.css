@@ -359,6 +359,10 @@
   line-height: 1;
 }
 
+p + .recuadro-titulo {
+  margin-top: 18px;
+}
+
 /* Cuenta regresiva: estallidos */
 .estallidos {
   display: grid;
